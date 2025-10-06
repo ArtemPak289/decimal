@@ -48,17 +48,6 @@ START_TEST(s21_from_decimal_to_int_5) {
 }
 END_TEST
 
-/*
-START_TEST(s21_from_decimal_to_int_6) {
-    unsigned long long src = 4294967295;
-    int temp;
-    s21_decimal value = {{0xFFFFFFFF, 0x00000000, 0x00000000, 0}};
-    int return_value = s21_from_decimal_to_int(value, &temp);
-    ck_assert_int_eq(temp, src);
-    ck_assert_int_eq(return_value, 0);
-}
-END_TEST
-*/
 
 Suite *test_from_decimal_to_int(void) {
   Suite *s = suite_create("=S21_FROM_DECIMAL_TO_INT=");
@@ -69,7 +58,6 @@ Suite *test_from_decimal_to_int(void) {
   tcase_add_test(tc, s21_from_decimal_to_int_3);
   tcase_add_test(tc, s21_from_decimal_to_int_4);
   tcase_add_test(tc, s21_from_decimal_to_int_5);
-  // tcase_add_test(tc, s21_from_decimal_to_int_6);
 
   suite_add_tcase(s, tc);
   return s;

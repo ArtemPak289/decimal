@@ -6,7 +6,6 @@ SOURCES = *.c
 TESTS_SOURCES = tests/*.c
 OBJECTS = $(SOURCES:.c=.o)
 
-# Linux specific flags
 CHECKFLAGS = -lcheck -lm -lpthread -lrt -lsubunit
 OPEN = xdg-open
 

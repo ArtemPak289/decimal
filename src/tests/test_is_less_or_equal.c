@@ -74,9 +74,9 @@ END_TEST
 
 START_TEST(s21_is_less_or_equal_10) {
   s21_decimal value_1 = {
-      {0, 0, 0, 0x801C0000}};  //  10000000000111000000000000000000 - 28 степень
+      {0, 0, 0, 0x801C0000}}; 
   s21_decimal value_2 = {
-      {0, 0, 0, 0x801B0000}};  //  10000000000110110000000000000000 - 27 степень
+      {0, 0, 0, 0x801B0000}}; 
   int result = s21_is_less_or_equal(value_1, value_2);
   ck_assert_int_eq(result, 1);
 }

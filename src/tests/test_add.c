@@ -14,7 +14,6 @@ START_TEST(s21_add_2) {
   s21_decimal value_2 = {{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, MINUS}};
   s21_decimal result = {0};
   int return_value = s21_add(value_1, value_2, &result);
-  // ck_assert_int_eq(s21_is_equal(value_1, value_2), 0);
   ck_assert_int_eq(return_value, 0);
 }
 END_TEST
