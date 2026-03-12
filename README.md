@@ -1,179 +1,207 @@
-# s21_decimal 
+# 💰 s21_decimal
 
-Implementation of your own s21_decimal.h library.
+> A precise, high-accuracy decimal arithmetic library for C — implementing the .NET `System.Decimal` type from scratch, 96-bit integers and all.
 
-💡 [Tap here](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624) **to leave your feedback on the project**. It's anonymous and will help our team make your educational experience better. We recommend completing the survey immediately after the project.
+[![Language](https://img.shields.io/badge/language-C11-blue.svg)](https://en.wikipedia.org/wiki/C11_(C_standard_revision))
+[![Standard](https://img.shields.io/badge/standard-POSIX.1--2017-lightgrey.svg)](https://pubs.opengroup.org/onlinepubs/9699919799/)
+[![Style](https://img.shields.io/badge/style-Google%20C%2B%2B-orange.svg)](https://google.github.io/styleguide/cppguide.html)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-## Contents
+---
 
-1. [Chapter I](#chapter-i) \
-   1.1. [Introduction](#introduction)
-2. [Chapter II](#chapter-ii) \
-   2.1. [Information](#information)
-3. [Chapter III](#chapter-iii) \
-   3.1. [Part 1](#part-1-implementation-of-the-decimalh-library-functions)
+## 📖 About
 
+`s21_decimal` is a pet project implementing a full **96-bit decimal floating-point arithmetic** library in pure C. It mirrors the `System.Decimal` type from C#/.NET — a type specifically designed to avoid the rounding errors of IEEE 754 floats that plague financial software.
 
-## Chapter I
+The library stores numbers as a 96-bit integer with a scaling factor (power of 10 from 0 to 28), enabling exact representation of values like `0.1`, `1.005`, and numbers up to ±79,228,162,514,264,337,593,543,950,335.
 
-![s21_decimal](misc/images/s21_decimal.png)
+No `__int128` used — all 96-bit arithmetic is done manually using a 3-element `int` array.
 
-Planet Earth, 1990s. 
+---
 
-The world economy is growing exponentially, the stock market is growing year by year, more and more companies are going public and their shares are listed. The number of users, the number of transactions, the price, the commission, the interest, the calculation of technical financial indicators... It's hard to overestimate the accuracy of all this data, and there are serious problems with the current outdated data types used in the financial sector.
+## ✨ Features
 
-Millions of dollars are lost every year due to a miscalculation in the IEEE 754 (float) standard that simply disappears from the system. 
+### Arithmetic
 
-In addition to the FIX (Financial Information eXchange) protocol, which is being developed to handle data between the broker and the exchange, another tool is needed to transfer and store data.
+| Operation | Function |
+|---|---|
+| Addition | `s21_add(value_1, value_2, *result)` |
+| Subtraction | `s21_sub(value_1, value_2, *result)` |
+| Multiplication | `s21_mul(value_1, value_2, *result)` |
+| Division | `s21_div(value_1, value_2, *result)` |
 
-At the follow-up meeting:
+Error codes: `0` OK · `1` overflow · `2` underflow · `3` division by zero
 
-*"So, gentlemen, please note that our group of specialists, who have already proven themselves in many successful projects, have been commissioned by the government to develop a completely new type of data, code-named Decimal. Its purpose is to make it possible to significantly reduce, and in some cases eliminate, errors in the world's financial transactions for several decades. It is required to describe all the necessary logical and arithmetic operations that would allow the necessary calculations to be performed quickly and conveniently."*
+### Comparison
 
-*"Wow, that's quite an order we got, and from such a customer! We have to keep this client — it promises us big contracts in the future if we do well!"*
+| Operator | Function |
+|---|---|
+| `<` | `s21_is_less` |
+| `<=` | `s21_is_less_or_equal` |
+| `>` | `s21_is_greater` |
+| `>=` | `s21_is_greater_or_equal` |
+| `==` | `s21_is_equal` |
+| `!=` | `s21_is_not_equal` |
 
-*"Yes, you're right, that's why we need to think about what features to implement... Any suggestions?"*
+Returns: `1` (TRUE) · `0` (FALSE)
 
-*"Sum and difference..."*
+### Type Conversion
 
-*"Multiplication and division..."*
+| Direction | Function |
+|---|---|
+| `int` → `decimal` | `s21_from_int_to_decimal` |
+| `float` → `decimal` | `s21_from_float_to_decimal` |
+| `decimal` → `int` | `s21_from_decimal_to_int` |
+| `decimal` → `float` | `s21_from_decimal_to_float` |
 
-*"Agreed, but we need more!"*
+### Rounding & Other
 
-*"Take the remainder, comparison and conversion operations!"*
+| Function | Description |
+|---|---|
+| `s21_floor` | Round toward negative infinity |
+| `s21_round` | Round to nearest integer (banker's rounding) |
+| `s21_truncate` | Drop the fractional part |
+| `s21_negate` | Flip the sign |
 
-*"Mathematical rounding in all directions!"*
+---
 
-*"Yes, I think that's enough, let's get to work! We only have a few days left, don't let us down!"*
+## 🏗️ Internal Representation
 
-## Introduction
-
-In this project you will implement the library s21_decimal.h in the programming language C. The purpose of this library is to add the ability to work with the "decimal" type, which is not in the language standard. However, this type is very important. For example, for financial calculations, where calculation errors characteristic of floating-point types are unacceptable. As part of the project, you will work with the tasks of processing financial information, dive into the issues of internal representation of different types of data, and solidify your knowledge of structured programming.
-
-## Chapter II
-
-## Information
-
-The Decimal value type represents decimal numbers from positive 79,228,162,514,264,337,593,543,950,335 to negative 79,228,162,514,264,337,593,543,950,335. The default value of a Decimal is 0. The Decimal value type is suitable for financial calculations that require a large number of significant integral and fractional digits and that do not have rounding errors. The Decimal type does not eliminate the need for rounding. Rather, it minimizes rounding errors.
-
-When the result of the division and multiplication is passed to the Round method, the result suffers no loss of precision.
-
-A Decimal number is a floating point value that consists of a sign, a numerical value where each digit in the value ranges from 0 to 9, and a scaling factor that indicates the position of a floating decimal point that separates the integral and fractional parts of the numerical value.
-
-The binary representation of a Decimal value consists of a 1-bit sign, a 96-bit integer, and a scaling factor that is used to divide the 96-bit integer and specify what portion of it is a Decimal fraction. The scaling factor is implicitly the number 10 raised to an exponent between 0 and 28. Therefore, the binary representation of a Decimal value has the form ((-2^96 to 2^96) / 10^(0 to 28)), where -(2^96-1) is equal to MinValue and 2^96-1 is equal to MaxValue.
-
-The scaling factor can also preserve any trailing zeros in a Decimal number. Trailing zeros do not affect the value of a Decimal number in arithmetic or comparison operations. 
-
-### Binary representation
-
-The binary representation of a Decimal number consists of a 1-bit sign, a 96-bit integer number, and a scaling factor that is used to divide the integer number and specify what portion of it is a decimal fraction. The scaling factor is implicitly the number 10 raised to an exponent between 0 and 28.
-
-The Decimal number can be implemented as a four-element array of 32-bit signed integers (`int bits[4];`).
-
-`bits[0]`, `bits[1]`, and `bits[2]` contain the low, middle, and high 32 bits of the 96-bit integer, respectively.
-
-`bits[3]` contains the scaling factor and sign and consists of the following parts:
-- Bits 0 through 15, the lower word, are unused and must be zero.
-- Bits 16 to 23 must contain an exponent between 0 and 28, indicating the power of 10 to divide the integer.
-- Bits 24 through 30 are unused and must be zero.
-- Bit 31 contains the sign; 0 is positive and 1 is negative.
-
-Note that the bit representation distinguishes between negative and positive zeros. These values can be treated as equal in all operations.
-
-### Example:
+The decimal value is stored as a `struct` containing a 4-element `int` array:
 
 ```c
-typedef struct 
-{
+typedef struct {
     int bits[4];
 } s21_decimal;
 ```
 
-### Arithmetic Operators
+| `bits` index | Contents |
+|---|---|
+| `bits[0]` | Low 32 bits of the 96-bit integer |
+| `bits[1]` | Middle 32 bits of the 96-bit integer |
+| `bits[2]` | High 32 bits of the 96-bit integer |
+| `bits[3]` | Sign (bit 31) + scale exponent (bits 16–23) |
 
-| Operator name | Operators  | Function                                                                           | 
-| ------ | ------ |------------------------------------------------------------------------------------|
-| Addition | + | int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result)         |
-| Subtraction | - | int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) |
-| Multiplication | * | int s21_mul(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) | 
-| Division | / | int s21_div(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) |
+This matches the exact binary layout of .NET's `System.Decimal`.
 
-The functions return the error code:
-- 0 — OK;
-- 1 — the number is too large or equal to infinity;
-- 2 — the number is too small or equal to negative infinity;
-- 3 — division by 0.
+---
 
-*Note on the numbers that do not fit into the mantissa:*
-- *When getting numbers that do not fit into the mantissa during arithmetic operations, use bank rounding (for example, 79,228,162,514,264,337,593,543,950,335 — 0.6 = 79,228,162,514,264,337,593,543,950,334)*
+## 🏗️ Project Structure
 
-### Comparison Operators
+```
+src/
+├── s21_decimal.h               # Public API header
+├── s21_math_functions.c        # Arithmetic: add, sub, mul, div
+├── s21_compare_functions.c     # Comparison operators (is_less, is_equal, …)
+├── s21_convert_functions.c     # Type conversions (int ↔ decimal, float ↔ decimal)
+├── s21_other_functions.c       # floor, round, truncate, negate
+├── s21_utils.c / s21_utils.h   # Internal bit-manipulation helpers
+├── tests/
+│   ├── test.c / test.h         # Test suite entry point
+│   ├── test_add.c              # Tests for s21_add
+│   ├── test_sub.c              # Tests for s21_sub
+│   ├── test_mul.c              # Tests for s21_mul
+│   ├── test_div.c              # Tests for s21_div
+│   ├── test_is_less.c          # … and so on per function
+│   └── …
+└── Makefile
+```
 
-| Operator name | Operators  | Function | 
-| ------ | ------ | ------ |
-| Less than | < | int s21_is_less(s21_decimal, s21_decimal) |
-| Less than or equal to | <= | int s21_is_less_or_equal(s21_decimal, s21_decimal) | 
-| Greater than | > |  int s21_is_greater(s21_decimal, s21_decimal) |
-| Greater than or equal to | >= | int s21_is_greater_or_equal(s21_decimal, s21_decimal) | 
-| Equal to | == |  int s21_is_equal(s21_decimal, s21_decimal) |
-| Not equal to | != |  int s21_is_not_equal(s21_decimal, s21_decimal) |
+---
 
-Return value:
-- 0 — FALSE;
-- 1 — TRUE.
+## 🚀 Getting Started
 
-### Convertors and parsers
+### Prerequisites
 
-| Convertor/parser | Function | 
-| ------ | ------ |
-| From int  | int s21_from_int_to_decimal(int src, s21_decimal *dst) |
-| From float  | int s21_from_float_to_decimal(float src, s21_decimal *dst) |
-| To int  | int s21_from_decimal_to_int(s21_decimal src, int *dst) |
-| To float  | int s21_from_decimal_to_float(s21_decimal src, float *dst) |
+- `gcc` (C11 support)
+- `make`
+- [`Check`](https://libcheck.github.io/check/) unit-testing library
 
-Return value — code error:
-- 0 — OK;
-- 1 — convertation error.
+On macOS:
+```bash
+brew install check
+```
 
-*Note on the conversion of a float type number:*
-- *If the numbers are too small (0 < |x| < 1e-28), return an error and value equal to 0*.
-- *If the numbers are too large (|x| > 79,228,162,514,264,337,593,543,950,335) or are equal to infinity, return an error*.
-- *When processing a number with the float type, convert all the significant decimal digits contained in it. If there are more than 7 such digits, the number is rounded to the closest one that does not have more than 7 significant decimal digits.*
+On Ubuntu/Debian:
+```bash
+sudo apt-get install check
+```
 
-*Note on the conversion from decimal type to int:*
-- *If there is a fractional part in a decimal number, it should be discarded (for example, 0.9 is converted to 0)*.
+### Build
 
+```bash
+cd src
+make s21_decimal.a     # Build the static library
+```
 
-### Other functions
+### Run Tests
 
-| Description | Function                                                         | 
-| ------ |------------------------------------------------------------------|
-| Rounds a specified Decimal number to the closest integer toward negative infinity. | int s21_floor(s21_decimal value, s21_decimal *result)            |	
-| Rounds a decimal value to the nearest integer. | int s21_round(s21_decimal value, s21_decimal *result)    |
-| Returns the integral digits of the specified Decimal; any fractional digits are discarded, including trailing zeroes. | int s21_truncate(s21_decimal value, s21_decimal *result) |
-| Returns the result of multiplying the specified Decimal value by negative one. | int s21_negate(s21_decimal value, s21_decimal *result)   |
+```bash
+make test
+```
 
-Return value — code error:
-- 0 — OK;
-- 1 — calculation error.
+### Coverage Report
 
-## Chapter III
+```bash
+make gcov_report       # Generates an HTML report in gcov_report/
+```
 
-## Part 1. Implementation of the decimal.h library functions
+### Clean
 
-The functions of the decimal.h library described [above](#information) must be implemented:
-- The library must be developed in C language of C11 standard using gcc compiler.
-- The library code must be located in the src folder on the develop branch.
-- Do not use outdated and legacy language constructions and library functions. Pay attention to the legacy and obsolete marks in the official documentation on the language and the libraries used. Use the POSIX.1-2017 standard.
-- When writing code it is necessary to follow the Google style for C++ ([link](https://google.github.io/styleguide/cppguide.html)).
-- Make it as a static library named *s21_decimal.a* (with the s21_decimal.h header file).
-- The library must be developed according to the principles of structured programming.
-- Use prefix s21_ before each function.
-- Prepare full coverage of library functions code with unit-tests using the Check library.
-- Unit tests must cover at least 80% of each function (checked using gcov).
-- Provide a Makefile for building the library and tests (with targets all, clean, test, s21_decimal.a, gcov_report).
-- The gcov_report target should generate a gcov report in the form of an html page. Unit tests must be run with gcov flags to do this.
-- When implementing decimal, stick to [the binary representation](#binary-representation) with the integer `bits` array as specified in the [example above](#example). Observe the position of the digits of a number in the `bits` array;
-- It is forbidden to use the __int128 type.
-- Trailing zeros can be as preserved as deleted (except for the `s21_truncate` function).
-- The defined type must support numbers from -79,228,162,514,264,337,593,543,950,335 to +79,228,162,514,264,337,593,543,950,335.
+```bash
+make clean
+```
+
+---
+
+## 🧪 Testing
+
+The test suite (Check framework) covers **≥ 80%** of every function, testing:
+- Normal cases
+- Boundary values (min/max decimal range)
+- Edge cases: zero, negative zero, overflow, underflow
+- Banker's rounding behaviour
+- Float conversion precision
+
+---
+
+## 🧠 Key Implementation Notes
+
+- **96-bit arithmetic** is implemented manually using arrays of `uint32_t` words. No `__int128` type is used anywhere.
+- **Banker's rounding** (round half to even) is implemented in `s21_round` and applied during arithmetic overflow normalization — matching .NET `System.Decimal` exactly.
+- **Scale normalization**: Before arithmetic operations, operands are scaled to a common exponent using long division/multiplication on the 96-bit mantissa.
+- **Float conversion**: When converting from `float`, up to 7 significant decimal digits are preserved (matching IEEE 754 single precision), and the result is rounded to the nearest representable decimal.
+
+---
+
+## 💡 Why Decimal?
+
+IEEE 754 `float` and `double` cannot exactly represent most decimal fractions:
+
+```c
+double x = 0.1 + 0.2;
+// x = 0.30000000000000004  ← NOT 0.3!
+```
+
+With `s21_decimal`:
+```c
+s21_decimal a, b, result;
+s21_from_float_to_decimal(0.1f, &a);
+s21_from_float_to_decimal(0.2f, &b);
+s21_add(a, b, &result);
+// result = exactly 0.3
+```
+
+This makes `s21_decimal` ideal for financial calculations, tax computations, and anywhere precision matters.
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
