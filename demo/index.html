@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Radix · Inside a decimal</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i aria-hidden="true">·,</i>Radix</strong
+      ><small>Decimal inspector</small>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Inside a decimal</h1>
+        <p>See how a decimal fits into four 32-bit words.</p>
+      </div>
+      <form>
+        <section>
+          <label for="value" class="label">Decimal input</label
+          ><input
+            id="value"
+            value="-128.035"
+            required
+            maxlength="62"
+            spellcheck="false"
+          />
+          <div class="tabs">
+            <button type="button" data-v="-128.035">Fraction</button
+            ><button type="button" data-v="0.0000000000000000000000000001">
+              Smallest</button
+            ><button type="button" data-v="79228162514264337593543950335">
+              Largest
+            </button>
+          </div>
+          <label class="label" for="op">Operation</label
+          ><select id="op">
+            <option value="floor">Floor ↓</option>
+            <option value="round">Round to nearest</option>
+            <option value="truncate">Truncate</option>
+            <option value="negate">Flip sign</option></select
+          ><button class="action">Inspect value</button>
+        </section>
+        <section class="display">
+          <small>Result</small><output></output>
+          <div id="notes" class="row"></div>
+          <small>Input / binary layout</small>
+          <div id="bits"></div>
+        </section>
+      </form>
+      <p role="alert" id="alert"></p>
+    </main>
+    <footer>
+      <span>s21_decimal · 96-bit coefficient</span
+      ><span>ArtemPak289 / decimal</span>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -9,6 +9,12 @@
 
 ---
 
+## Radix · optional local demo
+
+Run `python3 demo/server.py` from the repository root on Linux with Python 3.10+ and a C11 compiler (`cc`). Open [127.0.0.1:8212](http://127.0.0.1:8212/). The demo builds into a temporary directory, listens only on the loopback interface and uses no third-party Python packages. Press Ctrl+C to stop it.
+
+Inspect a decimal input as three 32-bit coefficient words and one flag word. The page calls the C implementation of floor, truncation, rounding and negation. Input is parsed directly from digits to avoid converting through a binary float.
+
 ## 📖 About
 
 `s21_decimal` is a pet project implementing a full **96-bit decimal floating-point arithmetic** library in pure C. It mirrors the `System.Decimal` type from C#/.NET — a type specifically designed to avoid the rounding errors of IEEE 754 floats that plague financial software.
@@ -59,7 +65,7 @@ Returns: `1` (TRUE) · `0` (FALSE)
 | Function | Description |
 |---|---|
 | `s21_floor` | Round toward negative infinity |
-| `s21_round` | Round to nearest integer (banker's rounding) |
+| `s21_round` | Round to nearest integer (ties away from zero) |
 | `s21_truncate` | Drop the fractional part |
 | `s21_negate` | Flip the sign |
 
@@ -168,7 +174,7 @@ The test suite (Check framework) covers **≥ 80%** of every function, testing:
 ## 🧠 Key Implementation Notes
 
 - **96-bit arithmetic** is implemented manually using arrays of `uint32_t` words. No `__int128` type is used anywhere.
-- **Banker's rounding** (round half to even) is implemented in `s21_round` and applied during arithmetic overflow normalization — matching .NET `System.Decimal` exactly.
+- **Rounding** uses ties away from zero in `s21_round`. This educational implementation is not a drop-in replacement for .NET Decimal. Out-of-range float conversions return error code 1 and zero the output.
 - **Scale normalization**: Before arithmetic operations, operands are scaled to a common exponent using long division/multiplication on the 96-bit mantissa.
 - **Float conversion**: When converting from `float`, up to 7 significant decimal digits are preserved (matching IEEE 754 single precision), and the result is rounded to the nearest representable decimal.
 

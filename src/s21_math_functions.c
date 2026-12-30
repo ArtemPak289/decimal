@@ -118,7 +118,8 @@ int s21_div(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
 
     for (int i = 0; !verification_zero(remainder) && i < FLOAT_ACCURACY; i++) {
       while (s21_is_less(abs_decimal(remainder), abs_decimal(value_2))) {
-        exp_increase(&remainder);
+        // Do not retry a failed shift with an unchanged coefficient.
+        if (!exp_increase(&remainder)) return FAULT;
         set_exp(&remainder, take_exp(remainder) - 1);
         remainder_exp++;
       }

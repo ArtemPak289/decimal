@@ -139,7 +139,7 @@ END_TEST
 START_TEST(s21_from_float_to_decimal_12) {
   float a = MAX_DEC + 1;
   float b = 0.0;
-  int error = 0;
+  int error = 1;
   int func_error = 0;
   s21_decimal dec = {{0}};
   func_error = s21_from_float_to_decimal(a, &dec);
@@ -152,7 +152,7 @@ END_TEST
 START_TEST(s21_from_float_to_decimal_13) {
   float a = MIN_DEC - 1;
   float b = 0.0;
-  int error = 0;
+  int error = 1;
   int func_error = 0;
   s21_decimal dec = {{0}};
   func_error = s21_from_float_to_decimal(a, &dec);

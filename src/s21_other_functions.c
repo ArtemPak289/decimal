@@ -9,9 +9,10 @@ int s21_floor(s21_decimal value, s21_decimal *result) {
     s21_decimal minus_one = {{1, 0, 0, MINUS}};
     int value_exp = take_exp(value);
     if (value_exp) {
+      int fractional = 0;
       for (int i = 0; i < value_exp; i++)
-        exp_reduction(&value);
-      if (!CHECK_MINUS(value))
+        fractional |= exp_reduction(&value) > 0;
+      if (fractional && !CHECK_MINUS(value))
         s21_add(value, minus_one, &value);
     }
     if (verification_zero(value))

@@ -24,11 +24,10 @@ gcov_report: clean s21_decimal.a
 	./s21_decimal
 	lcov -t "./s21_decimal" -o report.info --no-external -c -d .
 	genhtml -o report report.info
-	chmod -R +777 ./report
 	$(OPEN) ./report/index.html 2>/dev/null || true
 
 clean:
-	rm -rf s21_decimal *.a $(OBJECTS) a.out *.gcno *.gcda report report.info *.dSYM .vscode .clang-format
+	rm -rf s21_decimal *.a $(OBJECTS) a.out *.gcno *.gcda report report.info *.dSYM
 
 valgrind: clean test
 	valgrind --tool=memcheck --leak-check=yes ./s21_decimal

@@ -106,7 +106,7 @@ END_TEST
 
 START_TEST(s21_is_equal_14) {
   s21_decimal value_1 = {{0x0, 0x0, 0x0, 0x0}};
-  s21_decimal value_2 = {{0x0, 0x0, 0x0, 1 << 31}};
+  s21_decimal value_2 = {{0x0, 0x0, 0x0, 1u << 31}};
   ck_assert_int_eq(s21_is_equal(value_1, value_2), 1);
 }
 END_TEST
